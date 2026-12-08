@@ -16,6 +16,7 @@ Routers
   /sessions          → routes_sessions.router
   /sessions/{id}/... → routes_ask.router (companies, report, chat)
   /documents         → routes_documents.router
+  /compare           → routes_compare.router (head to head)
   /health            → inline endpoint (avoids a separate file for one route)
 
 Seed documents (Task 11)
@@ -36,6 +37,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes_ask import router as ask_router
+from app.api.routes_compare import router as compare_router
 from app.api.routes_documents import router as documents_router
 from app.api.routes_sessions import router as sessions_router
 from app.config import settings
@@ -109,6 +111,7 @@ app.add_middleware(
 app.include_router(sessions_router, prefix="/sessions", tags=["sessions"])
 app.include_router(ask_router, prefix="/sessions", tags=["ask"])
 app.include_router(documents_router, prefix="/documents", tags=["documents"])
+app.include_router(compare_router, prefix="/compare", tags=["compare"])
 
 
 # ─────────────────────────────────────────────────────────────────────────────

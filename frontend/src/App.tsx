@@ -10,6 +10,7 @@ import { SessionDetailPage } from './pages/SessionDetailPage'
 import { DocumentPage } from './pages/DocumentPage'
 import { MetricsPage } from './pages/MetricsPage'
 import { ComparePage } from './pages/ComparePage'
+import { HeadToHeadPage } from './pages/HeadToHeadPage'
 import { RedFlagsPage } from './pages/RedFlagsPage'
 import { AskPage } from './pages/AskPage'
 import { ThemeToggle } from './components/ThemeToggle'
@@ -18,6 +19,7 @@ const NAV = [
   { to: '/', label: 'Sessions', hint: 'Your workspaces', live: true, end: true },
   { to: '/metrics', label: 'Metrics', hint: 'Numbers with sources' },
   { to: '/compare', label: 'Compare', hint: 'Companies side by side' },
+  { to: '/head-to-head', label: 'Head to head', hint: 'Who is better at what' },
   { to: '/red-flags', label: 'Red flags', hint: 'Warnings with evidence' },
   { to: '/ask', label: 'Ask and report', hint: 'Why, how, and the write-up', live: true },
 ]
@@ -51,6 +53,7 @@ export function App() {
             <Route path="/documents/:id" element={<DocumentPage />} />
             <Route path="/metrics" element={<MetricsPage />} />
             <Route path="/compare" element={<ComparePage />} />
+            <Route path="/head-to-head" element={<HeadToHeadPage />} />
             <Route path="/red-flags" element={<RedFlagsPage />} />
             <Route path="/ask" element={<AskPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

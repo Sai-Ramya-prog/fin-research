@@ -345,3 +345,37 @@ class ChatMessage(Base):
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"<ChatMessage {self.role} {self.company!r}>"
+
+
+# ── Comparison ────────────────────────────────────────────────────────────────
+
+class Comparison(Base):
+    """
+    The saved head-to-head analysis for one ordered pair of documents.
+    ``facts_hash`` fingerprints the numbers and flags it was written from, so a
+    re-analysed document makes the saved text stale and it is written again.
+    """
+
+    __tablename__ = "comparisons"
+    __table_args__ = (
+        UniqueConstraint("document_a_id", "document_b_id", name="uq_comparisons_pair"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=_uuid
+    )
+    document_a_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("documents.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    document_b_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("documents.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    facts_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    result: Mapped[dict] = mapped_column(JSON, nullable=False)
+    model: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_now
+    )
+
+    def __repr__(self) -> str:  # pragma: no cover
+        return f"<Comparison {self.document_a_id!s} vs {self.document_b_id!s}>"

@@ -81,6 +81,17 @@ python -m scripts.normalize_companies --dry-run    # shows what would change
 python -m scripts.normalize_companies              # upper-cases existing names in Postgres and Qdrant
 ```
 
+## Head to head page (new table)
+
+The Head to head page saves each AI comparison so the same pair is not paid for twice. After pulling this change, once:
+
+```powershell
+cd backend
+alembic upgrade head                               # creates the comparisons table (0005)
+```
+
+The page still works without the table, it just asks the model every time.
+
 ## Moving your data from Chroma Cloud to Qdrant (one time)
 
 Chroma Cloud is shutting down (writes stop on Nov 22 and reads on Dec 22, 2026, according to Chroma's published wind-down timeline; check your Chroma dashboard for your exact dates). The vectors you already paid to embed are copied across as they are, so **nothing is re-embedded and no Gemini quota is used**.
