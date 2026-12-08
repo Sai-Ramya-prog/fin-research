@@ -4,7 +4,8 @@ import { useState } from 'react'
 import { PageHead } from '../components/PageHead'
 import { EmptyState } from '../components/EmptyState'
 import { useLoad } from '../components/useLoad'
-import { analysed, getMetrics, label, latestYear, listDocs, pick, pretty } from '../api/analysis'
+import { CompanyAnalytics } from '../components/CompanyAnalytics'
+import { analysed, getMetrics, label, latestYear, listDocs, pick, pretty, type Metric } from '../api/analysis'
 
 const METRICS: { name: string; unit: string; higher: boolean }[] = [
   { name: 'operating_margin_pct', unit: '%', higher: true },
@@ -17,7 +18,7 @@ const METRICS: { name: string; unit: string; higher: boolean }[] = [
   { name: 'ocf_to_net_profit', unit: 'x', higher: true },
 ]
 
-interface Col { company: string; year: number | null; values: Record<string, number | null> }
+interface Col { docId: string; company: string; year: number | null; values: Record<string, number | null>; rows: Metric[] }
 
 async function loadAll(): Promise<Col[]> {
   const docs = analysed(await listDocs())
@@ -26,7 +27,7 @@ async function loadAll(): Promise<Col[]> {
     const year = latestYear(rows)
     const values: Record<string, number | null> = {}
     for (const m of METRICS) values[m.name] = pick(rows, m.name, year)?.value ?? null
-    return { company: label(d), year, values }
+    return { docId: d.id, company: label(d), year, values, rows }
   }))
 }
 
@@ -88,31 +89,7 @@ export function ComparePage() {
         </div>
       </div>
 
-      <div className="card">
-        <h2>All ratios</h2>
-        <p className="sub">Latest financial year of each report. Amounts are not compared because the reports use different currencies.</p>
-        <div className="table-wrap">
-          <table className="cmp">
-            <thead>
-              <tr><th>Ratio</th>{data.map(c => <th key={c.company}>{c.company}{c.year ? ` ${c.year}` : ''}</th>)}</tr>
-            </thead>
-            <tbody>
-              {METRICS.map(m => {
-                const w = winner(data, m.name, m.higher)
-                return (
-                  <tr key={m.name}>
-                    <td>{pretty(m.name)} <span style={{ color: 'var(--muted)', fontWeight: 400 }}>({m.unit})</span></td>
-                    {data.map(c => {
-                      const v = c.values[m.name]
-                      return <td key={c.company} className={c.company === w ? 'win' : ''}>{v === null ? '—' : v.toFixed(m.unit === 'x' ? 2 : 1)}</td>
-                    })}
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <CompanyAnalytics companies={data} />
     </div>
   )
 }

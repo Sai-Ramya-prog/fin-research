@@ -436,3 +436,23 @@ table.cmp tr.warn td { color: var(--brass-ink); }
   .tp.hit, .pm.cited { transition: transform 0.12s ease; }
   @keyframes tp-glow { 0% { transform: scale(1); } 45% { transform: scale(3.2); } 100% { transform: scale(2.2); } }
 }
+
+/* Company analytics (Compare page). Colours come from the theme tokens, so dark mode follows. */
+.an-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 26px 0 14px; }
+.an-head h2 { margin: 0 0 2px; font-size: 1.05rem; font-weight: 600; }
+.an-head .sub { margin: 0; color: var(--muted); font-size: 0.84rem; }
+.an-pick { display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.an-pick .field { flex: none; min-width: 190px; }
+.an-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.an-kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.an-kpi .label { font-size: 0.78rem; color: var(--muted); }
+.an-kpi .value { font-family: var(--serif); font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.an-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.an-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.an-pair .card { padding: 16px 16px 12px; }
+.an-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 8px; font-size: 0.8rem; color: var(--muted); }
+.an-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.an-donut { position: relative; }
+.an-centre { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.5rem; pointer-events: none; }
+.an-empty { color: var(--muted); font-size: 0.88rem; padding: 40px 0; text-align: center; }
+@media (max-width: 880px) { .an-grid, .an-pair { grid-template-columns: minmax(0, 1fr); } }
